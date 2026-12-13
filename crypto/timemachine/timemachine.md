@@ -109,21 +109,21 @@ Our goal is to set `x = 1`.
 Let's say we have values `a, b, x`. If we know how many iterations `n` it takes to update the value of `x` to 1 via LCG, we can call `timeTravel(n)` and then `roulette`.
 
 Suppose we have $x_0 = x$ and $x_n = 1$, where $x_{i+1} = ax_i + b \bmod p$. We can obtain a closed form for $x_n$:
-$$
+```math
 x_1 = ax_0+b \\ 
 x_2 = a(ax_0+b)+b=a^2x_0+ab+b \\
 x_3 = a(a^2x_0+ab+b)=a^3x_0+a^2b+ab+b \\
 ... \\
 x_n = a^nx_0 + a^{n-1}b+a^{n-2}b+...+ab+b \\
 x_n = a^nx_0 + b(\frac{a^n-1}{a-1})
-$$
+```
 
 Next we can isolate and solve for $n$:
-$$
+```math
 x_n = a^nx_0 + \frac{b}{a-1}a^n-\frac{b}{a-1} \\ 
 a^n(x_0+\frac{b}{a-1}) = x_n + \frac{b}{a-1} \\
 a^n = \frac{x_n+b/(a-1)}{x_0+b/(a-1)} \bmod p\\ 
-$$
+```
 In the last step we can just compute the discrete log to obtain $n$.
 
 ### Obtaining a, b
@@ -132,7 +132,7 @@ Now we know that if we have `a, b, x`, we can set `x = 1`. So how do we obtain t
 When we call `roulette`, it tells us the value of `x`.
 
 Since we are solving for 2 unknowns, we need to equations:
-$$
+```math
 x_1 = ax_0+b \bmod p \\ 
 x_2 = ax_1+b \bmod p \\ 
 
@@ -140,7 +140,7 @@ a(x_1-x_0) = x_2 - x_1 \bmod p \\
 a = (x_1-x_0)^{-1}(x_2-x_1) \bmod p \\ 
 
 b = x_1 - ax_0 \bmod p
-$$
+```
 
 So we need to spin roulette and advance 3 times in order to get 3 $x$ values, then use those to calculate $a, b$.
 

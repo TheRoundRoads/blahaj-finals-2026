@@ -95,10 +95,10 @@ r: 40423737826421207110986728769919955103213659162515037954715036925237683874797
 This challenge uses conventional ECDSA signing with the secp256r1 curve.
 
 We have 2 signatures $(r_0, s_0)$ and $(r_1, s_1)$ with the following relationship ([ECDSA wiki](https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm)):
-$$
+```math
 s_0 = k_0^{-1}(z+r_0d) \\
 s_1 = k_1^{-1}(z+r_1d)
-$$
+```
 
 $k_1$ is almost the same as $k_0$, but it is flipped by one bit:
 ```python
@@ -117,33 +117,33 @@ In order words, `k_1 + (1<<168) = k_0`.
 For simplicity we will write `c = 1<<168`.
 
 Now we have 2 equations with 2 unknowns $k_1, d$:
-$$
+```math
 s_0 = (k_1+c)^{-1}(z+r_0d) \\
 s_1 = k_1^{-1}(z+r_1d)
-$$
+```
 
 Clear the inverse:
-$$
+```math
 s_0(k_1+c) = z+r_0d \\
 s_1k_1 = z+r_1d
-$$
+```
 
 Making $k_1$ the subject of equation 2:
-$$
+```math
 k_1 = s_1^{-1}(z+r_1d)
-$$
+```
 
 Then substitute in equation 1 to get a single equation in $d$:
-$$
+```math
 s_0(s_1^{-1}(z+r_1d) + c) = z+r_0d \\ 
 s_0s_1^{-1}z+s_0s_1^{-1}r_1d + s_0c = z+r_0d
-$$
+```
 
 Move all $d$ terms to the left:
-$$
+```math
 (s_0s_1^{-1}r_1 - r_0)d = z - s_0s_1^{-1}z - s_0c \\ 
 d = (z - s_0s_1^{-1}z - s_0c)(s_0s_1^{-1}r_1 - r_0)^{-1}
-$$
+```
 
 Solving for $d$ we get the flag: `bctf{v0lt4ge_f1ips_n0nc3s!}`
 
