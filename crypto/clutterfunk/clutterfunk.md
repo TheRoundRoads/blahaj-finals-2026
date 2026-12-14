@@ -1,5 +1,12 @@
 # Clutterfunk
-LWE problem
+## Overview
+|Difficulty|Solves|Solved during CTF|
+|-|-|-|
+|Easy|3|No|
+
+Concepts:
+- Learning with Errors (LWE)
+- Gaussian Elimination
 
 Flag is 28 characters long --> 228 bits
 

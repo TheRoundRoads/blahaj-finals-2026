@@ -98,28 +98,29 @@ def decrypt(key, ciphertext):
 	b_values = np.asarray([b for _, b in ciphertext], dtype=np.int64)
 	residuals = (b_values - a_matrix @ np.asarray(key, dtype=np.int64)) % Q
 	bits = (residuals > Q // 4) & (residuals < 3 * Q // 4)
-	print("Bits:", bits)
+	# print("Bits:", bits)
 	return bytes(
 		sum(int(bits[i + j]) << (7 - j) for j in range(8))
 		for i in range(0, len(bits), 8)
 	)
 
 def main():
-    from out import ct
+    from out1 import ct, key
     P = Q
-    c = 3397537861120654348115504693043115424595975257665434495266852673275323935114037001181334117709699898926904433261977513293965022498729427553138419011400063
-
-    c = []
-    a = []
+    # c = 3397537861120654348115504693043115424595975257665434495266852673275323935114037001181334117709699898926904433261977513293965022498729427553138419011400063
 
     for error in range(-8, 8):
     # for error in range(1):
+        c = []
+        a = []
         bits = []
         known_bytes = b"bctf{"
         for byte in known_bytes:
             for shift in range(7, -1, -1):
                 bits.append(byte >> shift & 1)
 
+        print(bits)
+        exit()
         for i in range(40):
             weights, val = ct[i]
             a.append(weights)
@@ -137,55 +138,23 @@ def main():
             a.append(weights)
             c.append((val - error - bits[i-len(ct)+8] * (Q//2)) % Q)
 
-        # print(f"{a[0]=}")
-        # print(f"{c=}")
-
-        # c = [[val] for val in c]
-
-        # inverted = gauss_jordan_elimination(a, c)
-
-        # for i in range(N):
-        #     for j in range(N):
-        #         inverted[i][j] = int(inverted[i][j] + 0.5)
-
-        # print(inverted)
-
-        # try:
-        #     solve(a, c, P)
-        # except Exception as e:
-        #     print(e)
-
-        # M = []
-        # for i, row in enumerate(a):
-        #     M.append(row + [c[i]])
-
-        # print(M[0])
-        # print(len(M[0]))
-        # print(len(M[1]))
-        # # print(len(M))
-
-        # mat = matrix(GF(P), M)
-        # print(mat.echelon_form())
-
+        # print(a)
         A = matrix( GF(P), a )
-        Y = matrix( GF(P), [[c[i]] for i in range(len(c))] )
+        b = vector( GF(P), c )
 
-        M = A.augment(Y)
+        try:
+            x = A.solve_right(b)
 
-        m1 = M.echelon_form()
-        found = True
-        for i in range(N):
-            if m1[i, i] != 1:
-                found = False
-                break
+            assert A*x == b
+            print(x)
+            candidate = [val for val in x]
+            print(key)
+            print(candidate)
 
-        print("Error:", error)
-        print(m1)
-        for _ in range(5):
-            print(30*"=")
+            print(decrypt(candidate, ct))
+        except:
+            print("Failed on error:", error)
 
-        if found:
-            print("FOund:", error)
 
 if __name__ == "__main__":
     main()

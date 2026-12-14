@@ -4,7 +4,7 @@ from secrets import randbelow
 def timeTravel(n):
     global a, b, p, x
     x = (pow(a, n, p)*x + b*(pow(a, n, p)-1)*pow(a-1, -1, p)) % p
-    return
+    returns
 
 p = 2130337643528270306387356032104289214620487502002904523608734120755633244823
 a = randbelow(p)
@@ -12,8 +12,8 @@ b = randbelow(p)
 x = randbelow(p)
 
 
-print(f"{a=}")
-print(f"{b=}")
+# print(f"{a=}")
+# print(f"{b=}")
 def roulette():
     global x
     for i in range(30):
