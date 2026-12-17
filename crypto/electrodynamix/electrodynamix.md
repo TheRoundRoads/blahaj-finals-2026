@@ -1,7 +1,7 @@
 # Electrodynamix
-|Difficulty|Solves|Solved during CTF|
-|-|-|-|
-|Medium|2|No|
+|Difficulty|Solves|
+|-|-|
+|Medium|2|
 
 Concepts:
 - Elliptic Curve

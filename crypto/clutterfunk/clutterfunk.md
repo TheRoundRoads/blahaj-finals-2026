@@ -1,8 +1,8 @@
 # Clutterfunk
 ## Overview
-|Difficulty|Solves|Solved during CTF|
-|-|-|-|
-|Easy|3|No|
+|Difficulty|Solves|
+|-|-|
+|Easy|3|
 
 Concepts:
 - Learning with Errors (LWE)

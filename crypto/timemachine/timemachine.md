@@ -1,8 +1,8 @@
 # Time Machine
 ## Overview
-|Difficulty|Solves|Solved during CTF|
-|-|-|-|
-|Medium|9|Yes|
+|Difficulty|Solves|
+|-|-|
+|Medium|9|
 
 Concepts:
 - Linear Congruential Generator (LCG)
