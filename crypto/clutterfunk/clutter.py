@@ -17,6 +17,7 @@ def encrypt(key, plaintext):
 
 	a_matrix = np.asarray(rows, dtype=np.int64).reshape((-1, N))
 	products = a_matrix @ np.asarray(key, dtype=np.int64)
+	print(products.shape)
 	return tuple(
 		(row, int((product + _error() + bit * (Q // 2)) % Q))
 		for row, product, bit in zip(rows, products, bits)
@@ -39,4 +40,4 @@ def decrypt(key, ciphertext):
 key = [secrets.randbelow(Q) for _ in range(N)]
 flag = b'bctf{??????????????????????????????}'
 ct = encrypt(key, flag)
-print(f'{ct = }')
+# print(f'{ct = }')
