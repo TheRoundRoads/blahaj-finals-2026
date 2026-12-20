@@ -112,6 +112,17 @@ Example run:
 
 This means that $e_i = e$ for some constant $e$ for all values $i$.
 
+Defining it as intended, the values range from $-8$ to $7$ inclusive:
+```python
+def _error():
+	return secrets.randbits(ETA.bit_length())-ETA  # correct implementation
+```
+
+```python
+>>> sorted(list(set([_error() for _ in range(100)])))
+[-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7]
+```
+
 ### Known flag prefix + Suffix
 
 During encryption, the program computes: $b_i = A_i \cdot k + \lfloor \frac{q}{2} \rfloor m_i + e \bmod q$
