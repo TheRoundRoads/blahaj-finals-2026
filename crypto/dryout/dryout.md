@@ -268,6 +268,7 @@ def get_valid_primes(n, p_bits, q_bits, positions, pos_idx):
 
     return None 
 
+# start from least significant bit
 positions = [i for i in range(1024) if p_bits[i] == "?"][::-1]
 
 p, q = get_valid_primes(n, p_bits, q_bits, positions, 0)
